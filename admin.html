@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students | Learn with Mario</title>
+  <link rel="icon" href="assets/mario/smile.png">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Students</h1>
+    <p id="status" class="status info" role="status">Loading...</p>
+    <div class="actions">
+      <button class="primary" id="sign-in" type="button" hidden>Sign in with Google</button>
+      <a class="link" href="index.html">Open the site</a>
+      <button class="secondary" id="sign-out" type="button" hidden>Log out</button>
+    </div>
+    <div class="table-wrap" id="table" hidden>
+      <table>
+        <thead><tr><th>Full name</th><th>Chapters completed</th><th>Lessons read</th><th>Quiz attempts</th><th>Average score</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
