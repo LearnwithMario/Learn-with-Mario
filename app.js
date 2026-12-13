@@ -3,7 +3,7 @@ import { getProfile, saveProfile, resizeImage } from "./profile.js";
 import { speak, stopSpeech, setSpeechSettings, listArabicVoices } from "./speech.js";
 import { renderProgress, renderPractice } from "./study.js";
 import { renderChapter } from "./quiz.js";
-import { units } from "../data/curriculum.js";
+import { units } from "./curriculum.js";
 
 const $ = (id) => document.getElementById(id);
 const views = [...document.querySelectorAll(".view")];

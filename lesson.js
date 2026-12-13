@@ -1,5 +1,5 @@
 import { el, reset, button, marioImage, speakerButton } from "./quiz.js";
-import { fitBatches, batchText, batchRole, questionSpeech } from "../data/builders.js";
+import { fitBatches, batchText, batchRole, questionSpeech } from "./builders.js";
 
 const LETTERS = ["A", "B", "C", "D"];
 const SPEAKER_TYPES = ["m", "s", "p"];

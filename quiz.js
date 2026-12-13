@@ -1,9 +1,9 @@
 import { db } from "./firebase.js";
 import { doc, getDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { quizzes } from "../data/quizzes.js";
+import { quizzes } from "./quizzes.js";
 import { speak, stopSpeech } from "./speech.js";
-import { questionSpeech, reviewSpeech } from "../data/builders.js";
-import { lessons } from "../data/lessons.js";
+import { questionSpeech, reviewSpeech } from "./builders.js";
+import { lessons } from "./lessons.js";
 import { startLesson } from "./lesson.js";
 
 const root = document.getElementById("chapter-body");
@@ -28,7 +28,7 @@ export function reset() {
 
 export function marioImage(name, alt) {
   const image = el("img", "mario-small");
-  image.src = `assets/mario/${name}.png`;
+  image.src = `${name}.png`;
   image.alt = alt;
   return image;
 }

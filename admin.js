@@ -2,7 +2,7 @@ import { db } from "./firebase.js";
 import { watchAuth, loginGoogle, logout, authMessage } from "./auth.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { lessonPercent } from "./study.js";
-import { units } from "../data/curriculum.js";
+import { units } from "./curriculum.js";
 
 const $ = (id) => document.getElementById(id);
 const chapters = units.flatMap(unit => unit.chapters.filter(c => c.available));

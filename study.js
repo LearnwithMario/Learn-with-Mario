@@ -1,10 +1,10 @@
 import { db } from "./firebase.js";
 import { doc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { quizzes } from "../data/quizzes.js";
-import { units } from "../data/curriculum.js";
-import { lessons } from "../data/lessons.js";
+import { quizzes } from "./quizzes.js";
+import { units } from "./curriculum.js";
+import { lessons } from "./lessons.js";
 import { loadAttempts, reasonsList, el, button, marioImage, speakerButton } from "./quiz.js";
-import { questionSpeech, explanationSpeech } from "../data/builders.js";
+import { questionSpeech, explanationSpeech } from "./builders.js";
 import { stopSpeech } from "./speech.js";
 
 const LETTERS = ["A", "B", "C", "D"];
