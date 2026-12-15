@@ -12,19 +12,19 @@ export const resetPassword = (email) => sendPasswordResetEmail(auth, email);
 export const logout = () => signOut(auth);
 
 const messages = {
-  "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Authentication.",
-  "auth/too-many-requests": "Too many attempts. Wait a few minutes and try again.",
-  "auth/invalid-email": "That email address is not valid.",
-  "auth/missing-password": "Enter a password.",
-  "auth/weak-password": "Use a password with at least 6 characters.",
-  "auth/email-already-in-use": "This email already has an account. Try logging in.",
-  "auth/invalid-credential": "Email or password is incorrect.",
-  "auth/user-not-found": "Email or password is incorrect.",
-  "auth/wrong-password": "Email or password is incorrect.",
-  "auth/popup-closed-by-user": "The Google window was closed before signing in.",
-  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups and try again.",
-  "auth/unauthorized-domain": "This domain is not authorized in Firebase Authentication settings.",
-  "auth/network-request-failed": "Network problem. Check your connection and try again."
+  "auth/operation-not-allowed": "طريقة الدخول هذه غير مفعّلة.",
+  "auth/too-many-requests": "محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.",
+  "auth/invalid-email": "البريد الإلكتروني غير صالح.",
+  "auth/missing-password": "اكتب كلمة المرور.",
+  "auth/weak-password": "استخدم كلمة مرور من 6 أحرف على الأقل.",
+  "auth/email-already-in-use": "هذا البريد لديه حساب بالفعل. جرّب تسجيل الدخول.",
+  "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "auth/user-not-found": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "auth/wrong-password": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "auth/popup-closed-by-user": "أُغلقت نافذة جوجل قبل إتمام الدخول.",
+  "auth/popup-blocked": "المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.",
+  "auth/unauthorized-domain": "هذا الموقع غير مصرّح له في إعدادات Firebase.",
+  "auth/network-request-failed": "مشكلة في الاتصال. تحقق من الإنترنت وحاول مرة أخرى."
 };
 
-export const authMessage = (error) => messages[error.code] || "Something went wrong. Please try again.";
+export const authMessage = (error) => messages[error.code] || "حدث خطأ. حاول مرة أخرى.";

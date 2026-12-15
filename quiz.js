@@ -41,8 +41,8 @@ export function button(label, className, handler) {
 }
 
 export function speakerButton(text, lang, role, targets) {
-  const node = button("Listen", "speaker small", () => {
-    if (!speak(text, node, lang, role, targets)) node.textContent = "Audio not supported";
+  const node = button("استمع", "speaker small", () => {
+    if (!speak(text, node, lang, role, targets)) node.textContent = "الصوت غير مدعوم";
   });
   return node;
 }
@@ -81,12 +81,12 @@ function buildReview(quiz, answers) {
   quiz.questions.forEach((q, index) => {
     const correct = answers[index] === q.answer;
     const item = el("article", `review-item ${correct ? "right" : "wrong"}`);
-    item.append(el("h3", "", `Question ${index + 1}: ${correct ? "Correct" : "Incorrect"}`));
+    item.append(el("h3", "", `السؤال ${index + 1}: ${correct ? "إجابة صحيحة" : "إجابة خاطئة"}`));
     const text = el("p", "english", q.text);
     text.dir = "ltr";
     item.append(text);
-    item.append(el("p", "", `Your answer: ${LETTERS[answers[index]]}) ${q.options[answers[index]]}`));
-    if (!correct) item.append(el("p", "", `Correct answer: ${LETTERS[q.answer]}) ${q.options[q.answer]}`));
+    item.append(el("p", "", `إجابتك: ${LETTERS[answers[index]]}) ${q.options[answers[index]]}`));
+    if (!correct) item.append(el("p", "", `الإجابة الصحيحة: ${LETTERS[q.answer]}) ${q.options[q.answer]}`));
     item.append(reasonsList(q));
     item.append(speakerButton(reviewSpeech(q), "ar-EG"));
     list.append(item);
@@ -99,7 +99,7 @@ function showResult(ctx, quiz, answers) {
   const passed = score >= PASS_SCORE;
   reset();
   root.append(
-    marioImage(passed ? "happy" : "angry", passed ? "Mario is happy" : "Mario is disappointed"),
+    marioImage(passed ? "happy" : "angry", passed ? "ماريو سعيد" : "ماريو حزين"),
     el("h1", "", `${score}/${quiz.questions.length}`)
   );
   const message = el("p", "arabic big", passed ? passMessage : retryMessage);
@@ -110,10 +110,10 @@ function showResult(ctx, quiz, answers) {
   root.append(status);
   const actions = el("div", "actions");
   actions.append(
-    button("Retake Quiz", "primary", () => startQuiz(ctx)),
-    button("Back to Chapter", "secondary", () => renderChapter(ctx))
+    button("إعادة الاختبار", "primary", () => startQuiz(ctx)),
+    button("العودة إلى الفصل", "secondary", () => renderChapter(ctx))
   );
-  root.append(actions, el("h2", "", "Review"), buildReview(quiz, answers));
+  root.append(actions, el("h2", "", "المراجعة"), buildReview(quiz, answers));
   return status;
 }
 
@@ -122,7 +122,7 @@ function submitQuiz(ctx, quiz, answers) {
   const attempt = { chapterId: ctx.chapter.id, score, total: quiz.questions.length, answers: [...answers], at: Date.now() };
   const status = showResult(ctx, quiz, answers);
   const failed = error => {
-    status.textContent = `Your attempt could not be saved (${error.code || "unknown error"}). Check your connection and your Firestore rules.`;
+    status.textContent = `تعذّر حفظ محاولتك (${error.code || "خطأ غير معروف"}). تحقق من الاتصال.`;
   };
   setDoc(doc(db, "users", ctx.uid), { attempts: arrayUnion(attempt) }, { merge: true }).catch(failed);
   if (score >= PASS_SCORE) ctx.onPassed(ctx.chapter.id).catch(failed);
@@ -139,11 +139,11 @@ function startQuiz(ctx) {
     const bar = el("progress");
     bar.max = total;
     bar.value = index + 1;
-    root.append(el("p", "note", `Question ${index + 1} of ${total}`), bar);
+    root.append(el("p", "note", `السؤال ${index + 1} من ${total}`), bar);
     const text = el("p", "english question", q.text);
     text.dir = "ltr";
     root.append(text, speakerButton(questionSpeech(q.text, q.options), "en-US"));
-    const next = button(index === total - 1 ? "Submit Quiz" : "Next", "primary", () => {
+    const next = button(index === total - 1 ? "إنهاء الاختبار" : "التالي", "primary", () => {
       if (index === total - 1) submitQuiz(ctx, quiz, answers);
       else ask(index + 1);
     });
@@ -160,7 +160,7 @@ function startQuiz(ctx) {
       options.append(choice);
     });
     const controls = el("div", "actions");
-    if (index > 0) controls.append(button("Previous", "secondary", () => ask(index - 1)));
+    if (index > 0) controls.append(button("السابق", "secondary", () => ask(index - 1)));
     controls.append(next);
     root.append(options, controls);
   };
@@ -174,8 +174,8 @@ function lessonButtons(ctx) {
     const progress = saved[part.id];
     const percent = progress ? Math.round((progress.index / progress.total) * 100) : 0;
     const resumeAt = percent > 0 && percent < 100 ? progress.index : 0;
-    const label = percent >= 100 ? `Lesson: ${part.title} (completed, read again)`
-      : resumeAt ? `Continue lesson: ${part.title} (${percent}%)` : `Lesson: ${part.title}`;
+    const label = percent >= 100 ? `الدرس: ${ctx.chapter.topic} (اكتمل، اقرأه مرة أخرى)`
+      : resumeAt ? `تابع الدرس: ${ctx.chapter.topic} (${percent}%)` : `الدرس: ${ctx.chapter.topic}`;
     return button(label, "secondary lesson-link", () => startLesson({ ...full, resumeAt }, part));
   });
 }
@@ -184,29 +184,29 @@ export async function renderChapter(ctx) {
   reset();
   const quiz = quizzes[ctx.chapter.id];
   const history = el("div", "history");
-  history.append(el("p", "note", "Loading attempts..."));
+  history.append(el("p", "note", "جارٍ تحميل المحاولات..."));
   root.append(
-    button("Back to Home", "link", ctx.back),
-    marioImage("thinking", "Mario thinking"),
-    el("h1", "", `${ctx.chapter.unit}, ${ctx.chapter.name}`),
+    button("العودة إلى الرئيسية", "link", ctx.back),
+    marioImage("thinking", "ماريو يفكر"),
+    el("h1", "", `${ctx.chapter.unit}، ${ctx.chapter.name}`),
     el("p", "", ctx.chapter.topic),
-    el("p", "", `The quiz has ${quiz.questions.length} questions. A score of ${PASS_SCORE} or more completes the chapter.`),
+    el("p", "", `الاختبار من ${quiz.questions.length} أسئلة. يكتمل الفصل بالحصول على ${PASS_SCORE} درجات أو أكثر.`),
     ...lessonButtons(ctx),
-    button("Start Quiz", "primary", () => startQuiz(ctx)),
-    el("h2", "", "Quiz History"),
+    button("ابدأ الاختبار", "primary", () => startQuiz(ctx)),
+    el("h2", "", "سجل الاختبارات"),
     history
   );
   try {
     const attempts = await loadAttempts(ctx.uid);
     history.textContent = "";
-    if (!attempts.length) history.append(el("p", "note", "No attempts yet. Your scores will appear here."));
+    if (!attempts.length) history.append(el("p", "note", "لا توجد محاولات بعد. ستظهر درجاتك هنا."));
     attempts.forEach(attempt => {
       const row = el("div", `attempt ${attempt.score >= PASS_SCORE ? "right" : "wrong"}`);
       row.append(el("span", "", `${attempt.score}/${attempt.total}  ${formatDate(attempt)}`));
-      row.append(button("Review", "secondary small", () => {
+      row.append(button("مراجعة", "secondary small", () => {
         reset();
         root.append(
-          button("Back to Chapter", "link", () => renderChapter(ctx)),
+          button("العودة إلى الفصل", "link", () => renderChapter(ctx)),
           el("h1", "", `${attempt.score}/${attempt.total}`),
           buildReview(quiz, attempt.answers)
         );
@@ -215,6 +215,6 @@ export async function renderChapter(ctx) {
     });
   } catch (error) {
     history.textContent = "";
-    history.append(el("p", "status error", `Could not load your attempts (${error.code || "unknown error"}).`));
+    history.append(el("p", "status error", `تعذّر تحميل محاولاتك (${error.code || "خطأ غير معروف"}).`));
   }
 }

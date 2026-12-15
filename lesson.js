@@ -41,10 +41,10 @@ function buildStep(step, student, whenAnswered) {
   if (step.t === "m" || step.t === "s") {
     const mario = step.t === "m";
     const row = el("div", `bubble-row ${mario ? "from-mario" : "from-student"}`);
-    const face = mario ? marioImage("thinking", "Mario") : studentAvatar(student);
+    const face = mario ? marioImage("thinking", "ماريو") : studentAvatar(student);
     face.classList.add("face");
     const body = el("div", "bubble-body");
-    body.append(el("strong", "speaker-name", mario ? "Mario" : (student && student.nickname) || "Student"));
+    body.append(el("strong", "speaker-name", mario ? "ماريو" : (student && student.nickname) || "طالب"));
     body.append(arabicText("p", "", step.text));
     row.append(face, body);
     return row;
@@ -61,8 +61,8 @@ function buildStep(step, student, whenAnswered) {
       choice.classList.add(correct ? "right-choice" : "wrong-choice");
       options.children[step.answer].classList.add("right-choice");
       feedback.append(
-        marioImage(correct ? "happy" : "angry", correct ? "Mario is happy" : "Mario is disappointed"),
-        el("p", `status ${correct ? "success" : "error"}`, correct ? "Correct" : "Not quite"),
+        marioImage(correct ? "happy" : "angry", correct ? "ماريو سعيد" : "ماريو حزين"),
+        el("p", `status ${correct ? "success" : "error"}`, correct ? "إجابة صحيحة" : "ليست صحيحة"),
         arabicText("p", "", step.why),
         speakerButton(step.why, "ar-EG")
       );
@@ -71,7 +71,7 @@ function buildStep(step, student, whenAnswered) {
     options.append(choice);
   });
   box.append(
-    el("p", "note", "Practice question. It does not count toward your score."),
+    el("p", "note", "سؤال تدريبي. لا يُحسب ضمن درجتك."),
     text,
     speakerButton(questionSpeech(step.text, step.options), "en-US"),
     options,
@@ -103,14 +103,14 @@ export function startLesson(ctx, part) {
     });
     const paintToggle = () => {
       const on = ctx.getHighlight();
-      toggle.textContent = `Word highlighting: ${on ? "On" : "Off"}`;
+      toggle.textContent = `تظليل الكلمات: ${on ? "مفعّل" : "متوقف"}`;
       toggle.setAttribute("aria-pressed", String(on));
       toggle.classList.toggle("active", on);
     };
     paintToggle();
     toolbar.append(toggle);
   }
-  root.append(button("Back to Chapter", "link", ctx.reopen), el("h1", "", part.title), toolbar, feed, sentinel, controls);
+  root.append(button("العودة إلى الفصل", "link", ctx.reopen), el("h1", "", ctx.chapter.topic || part.title), toolbar, feed, sentinel, controls);
   const batches = fitBatches(part.steps, part.maxGroups || 40);
   let batchIndex = 0;
   let consumed = 0;
@@ -130,8 +130,8 @@ export function startLesson(ctx, part) {
     observer.disconnect();
     sentinel.remove();
     controls.append(
-      button("Take the Quiz", "primary", ctx.takeQuiz),
-      button("Back to Chapter", "secondary", ctx.reopen)
+      button("ابدأ الاختبار", "primary", ctx.takeQuiz),
+      button("العودة إلى الفصل", "secondary", ctx.reopen)
     );
   };
 

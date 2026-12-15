@@ -67,7 +67,7 @@ function renderHome() {
     title.textContent = unit.name;
     const count = document.createElement("span");
     count.className = "note";
-    count.textContent = `${doneCount} of ${chapters.length} completed`;
+    count.textContent = `اكتمل ${doneCount} من ${chapters.length}`;
     head.append(title, count);
     section.append(head, makeBar(chapters.length ? (doneCount / chapters.length) * 100 : 0));
     unit.chapters.forEach((chapter, index) => {
@@ -90,13 +90,13 @@ function renderHome() {
       if (chapter.available) {
         const open = document.createElement("button");
         open.className = "primary small";
-        open.textContent = "Open";
+        open.textContent = "فتح";
         open.addEventListener("click", () => openChapter({ ...chapter, unit: unit.name }));
         tools.append(open);
       } else {
         const state = document.createElement("span");
         state.className = "chip";
-        state.textContent = "Not available yet";
+        state.textContent = "غير متاح بعد";
         tools.append(state);
       }
       row.append(badge, info, tools);
@@ -134,10 +134,10 @@ async function markCompleted(chapterId) {
 }
 
 function renderProfileForm(isSetup) {
-  $("profile-title").textContent = isSetup ? "Set up your profile" : "My Account";
+  $("profile-title").textContent = isSetup ? "أكمل ملفك الشخصي" : "حسابي";
   $("profile-intro").textContent = isSetup
-    ? "Enter your full name and a nickname. You can add a picture too."
-    : "Update your name or picture.";
+    ? "اكتب اسمك الكامل واسمًا مستعارًا، ويمكنك إضافة صورة أيضًا."
+    : "عدّل اسمك أو صورتك.";
   $("full-name").value = profile?.fullName || "";
   $("nickname").value = profile?.nickname || "";
   pendingPhoto = profile?.photoData || null;
@@ -157,7 +157,7 @@ async function enterApp(currentUser) {
   } catch (error) {
     profile = null;
     show("view-auth");
-    notify($("auth-status"), "Could not load your profile. Check your connection and Firebase rules.");
+    notify($("auth-status"), "تعذّر تحميل ملفك الشخصي. تحقق من الاتصال بالإنترنت.");
     return;
   }
   applySettings((profile && profile.settings) || {});
@@ -186,7 +186,7 @@ watchAuth(async (currentUser) => {
 $("start-button").addEventListener("click", () => show("view-auth"));
 $("speak-welcome").addEventListener("click", (event) => {
   if (!speak(welcomeText, event.currentTarget)) {
-    $("welcome-note").textContent = "Your browser does not support spoken audio.";
+    $("welcome-note").textContent = "متصفحك لا يدعم الصوت.";
   }
 });
 
@@ -194,7 +194,7 @@ document.querySelectorAll("[data-mode]").forEach(tab => {
   tab.addEventListener("click", () => {
     authMode = tab.dataset.mode;
     document.querySelectorAll("[data-mode]").forEach(t => t.setAttribute("aria-selected", t === tab));
-    $("auth-submit").textContent = authMode === "login" ? "Log in" : "Create account";
+    $("auth-submit").textContent = authMode === "login" ? "دخول" : "إنشاء الحساب";
     $("password").autocomplete = authMode === "login" ? "current-password" : "new-password";
     $("forgot-password").hidden = authMode !== "login";
     notify($("auth-status"), "");
@@ -204,12 +204,12 @@ document.querySelectorAll("[data-mode]").forEach(tab => {
 $("forgot-password").addEventListener("click", async () => {
   const email = $("email").value.trim();
   if (!email) {
-    notify($("auth-status"), "Enter your email first.");
+    notify($("auth-status"), "اكتب بريدك الإلكتروني أولًا.");
     return;
   }
   try {
     await resetPassword(email);
-    notify($("auth-status"), "If this email has an account, a reset link was sent. Check spam too.", "success");
+    notify($("auth-status"), "إذا كان لهذا البريد حساب فقد أُرسل إليه رابط لإعادة تعيين كلمة المرور. راجع الرسائل غير المرغوبة أيضًا.", "success");
   } catch (error) {
     notify($("auth-status"), authMessage(error));
   }
@@ -218,7 +218,7 @@ $("forgot-password").addEventListener("click", async () => {
 async function runAuth(action) {
   const buttons = document.querySelectorAll("#view-auth button");
   buttons.forEach(b => { b.disabled = true; });
-  notify($("auth-status"), "Please wait...", "info");
+  notify($("auth-status"), "يرجى الانتظار...", "info");
   try {
     await action();
     notify($("auth-status"), "");
@@ -244,9 +244,9 @@ async function chooseImage(event) {
   try {
     pendingPhoto = await resizeImage(file);
     paintAvatar($("profile-avatar"), pendingPhoto, $("nickname").value);
-    notify($("profile-status"), "Picture ready. Save to keep it.", "info");
+    notify($("profile-status"), "الصورة جاهزة. اضغط حفظ لتثبيتها.", "info");
   } catch (error) {
-    notify($("profile-status"), "That file is not a readable image.");
+    notify($("profile-status"), "هذا الملف ليس صورة صالحة.");
   }
 }
 $("photo-gallery").addEventListener("change", chooseImage);
@@ -264,16 +264,16 @@ $("profile-form").addEventListener("submit", async (event) => {
   const nickname = $("nickname").value.trim();
   const fullName = $("full-name").value.trim().replace(/\s+/g, " ");
   if (fullName.split(" ").length < 3) {
-    notify($("profile-status"), "Enter your full name: at least three names.");
+    notify($("profile-status"), "اكتب اسمك الكامل: ثلاثة أسماء على الأقل.");
     return;
   }
   if (nickname.length < 2 || nickname.length > 20) {
-    notify($("profile-status"), "Nickname must be 2 to 20 characters.");
+    notify($("profile-status"), "يجب أن يكون الاسم المستعار من 2 إلى 20 حرفًا.");
     return;
   }
   const wasSetup = !isReady();
   $("profile-save").disabled = true;
-  notify($("profile-status"), "Saving...", "info");
+  notify($("profile-status"), "جارٍ الحفظ...", "info");
   try {
     await saveProfile(user.uid, { fullName, nickname, photoData: pendingPhoto });
     profile = { ...(profile || {}), fullName, nickname, photoData: pendingPhoto };
@@ -281,10 +281,10 @@ $("profile-form").addEventListener("submit", async (event) => {
     if (wasSetup) {
       show("view-home");
     } else {
-      notify($("profile-status"), "Saved.", "success");
+      notify($("profile-status"), "تم الحفظ.", "success");
     }
   } catch (error) {
-    notify($("profile-status"), "Could not save. Check your connection and try again.");
+    notify($("profile-status"), "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.");
   } finally {
     $("profile-save").disabled = false;
   }
@@ -347,9 +347,9 @@ $("settings").addEventListener("change", async () => {
   profile.settings = settings;
   try {
     await saveProfile(user.uid, { settings });
-    notify($("profile-status"), "Settings saved.", "success");
+    notify($("profile-status"), "تم حفظ الإعدادات.", "success");
   } catch (error) {
-    notify($("profile-status"), "Could not save settings.");
+    notify($("profile-status"), "تعذّر حفظ الإعدادات.");
   }
 });
 $("settings").addEventListener("input", () => {
