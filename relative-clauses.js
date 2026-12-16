@@ -112,7 +112,7 @@ const whose = [
   h(`Section 8: Whose`),
   s(`وماذا عن whose؟`),
   m(`whose تعوض صفة الملكية مثل his و her و their و your و its. ويأتي بعدها دائما اسم الشيء المملوك.`),
-  e(`The man reported the police. His flat was robbed.\n\nThe man whose flat was robbed reported the police.\n\nThe plane had to land. Its engine was out of order.\n\nThe plane whose engine was out of order had to land.\n\nI met the boy whose father was killed.`),
+  e(`The man reported the robbery to the police. His flat was robbed.\n\nThe man whose flat was robbed reported the robbery to the police.\n\nThe plane had to land. Its engine was out of order.\n\nThe plane whose engine was out of order had to land.\n\nI met the boy whose father was killed.`),
   s(`وكيف أعرف أن الكلمة بعدها اسم وليست فعلا؟`),
   m(`بعض الكلمات تصلح فعلا واسما معا، مثل help و hope و likes و dislikes و exports و imports و pay و visit و stay و wish و design و cause. بعد whose تكون اسما.`),
   e(`He is an architect whose designs are attractive.\n\nChina is a country whose exports exceed its imports.`),

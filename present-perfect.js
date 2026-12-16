@@ -113,7 +113,7 @@ const extra = [
   m(`الثالث: آخر تجربة. هناك أكثر من أسلوب لقول المعنى نفسه.`),
   e(`Zamzam has not gone shopping since Monday.\n\nZamzam last went shopping on Monday.\n\nThe last time Zamzam went shopping was on Monday.\n\nAhmed has not met his grandmother since he was in Assiut.\n\nAhmed last met his grandmother when he was in Assiut.`),
   m(`الرابع: بداية الحدث والمدة.`),
-  e(`Mohammed has lived in Aswan for 21 years.\n\nMohammed has lived in Aswan since 1999.\n\nMohammed started to live in Aswan 21 years ago.\n\nIt is 21 years since Mohammed started to live in Aswan.`),
+  e(`Mohammed has lived in Aswan for 21 years.\n\nMohammed has lived in Aswan since 2005.\n\nMohammed started to live in Aswan 21 years ago.\n\nIt is 21 years since Mohammed started to live in Aswan.`),
   m(`السؤال الثالث. فكروا جيدا:`),
   q(`Ahmed last met his grandmother when he was in Assiut. = Ahmed ______ his grandmother since he was in Assiut.`, [`does not meet`, `has not met`, `did not meet`, `had not met`], 1,
     `الطالب: سأفكر. التركيب: last مع الماضي البسيط يساوي has not أو have not مع التصريف الثالث، ثم since. إذن الإجابة B.\n\nماريو: إجابة صحيحة ومرتبة. والخيار C مغر لأنه نفي بالماضي، لكن since يحتاج إلى المضارع التام قبله.`)
