@@ -239,17 +239,16 @@ body.easy-font { font-family: "Lexend", "Baloo Bhaijaan 2", system-ui, sans-seri
   .stat-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Phones: the menu moves to the bottom like an app */
+/* Phones: the menu stays at the top */
 @media (max-width: 640px) {
   h1 { font-size: 1.7rem; }
-  main { padding: 1rem 0.75rem 6rem; }
-  .topbar { justify-content: center; padding: 0.4rem 1rem; }
-  .topbar nav {
-    position: fixed; right: 0; bottom: 0; left: 0; z-index: 20; flex-wrap: nowrap; justify-content: space-around;
-    padding: 0.3rem; background: var(--white); border-top: 3px solid var(--orange); box-shadow: 0 -4px 14px rgba(31, 58, 95, 0.12);
-  }
-  .topbar nav button { flex: 1; min-height: 50px; padding: 0.25rem 0.1rem; border-radius: 12px; font-size: 0.78rem; line-height: 1.15; }
-  .nav-logout { display: none; }
+  main { padding: 1rem 0.75rem 3.5rem; }
+  .topbar { flex-direction: column; align-items: stretch; gap: 0.2rem; padding: 0.35rem 0.5rem; }
+  .brand { justify-content: center; font-size: 1.05rem; }
+  .brand img { width: 30px; height: 30px; }
+  .topbar nav { flex-wrap: nowrap; justify-content: space-between; gap: 0.15rem; }
+  .topbar nav button { flex: 1; min-width: 0; min-height: 46px; padding: 0.2rem 0.1rem; border-radius: 12px; font-size: 0.74rem; line-height: 1.15; }
+  .nav-logout { color: var(--orange-dark); }
   .bubble { padding: 1.1rem; }
   .group { padding: 0.85rem; }
   .bubble-row .face { width: 40px; height: 40px; }
