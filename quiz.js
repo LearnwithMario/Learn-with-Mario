@@ -1,3 +1,4 @@
+import { GUEST_ID, guestData } from "./guest.js";
 import { db } from "./firebase.js";
 import { doc, getDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { quizzes } from "./quizzes.js";
@@ -48,6 +49,7 @@ export function speakerButton(text, lang, role, targets) {
 }
 
 export async function loadAttempts(uid) {
+  if (uid === GUEST_ID) return [...guestData.attempts].sort((a, b) => b.at - a.at);
   const snapshot = await getDoc(doc(db, "users", uid));
   const attempts = snapshot.exists() ? snapshot.data().attempts || [] : [];
   return [...attempts].sort((a, b) => b.at - a.at);
@@ -124,7 +126,8 @@ function submitQuiz(ctx, quiz, answers) {
   const failed = error => {
     status.textContent = `تعذّر حفظ محاولتك (${error.code || "خطأ غير معروف"}). تحقق من الاتصال.`;
   };
-  setDoc(doc(db, "users", ctx.uid), { attempts: arrayUnion(attempt) }, { merge: true }).catch(failed);
+  if (ctx.uid === GUEST_ID) guestData.attempts.push(attempt);
+  else setDoc(doc(db, "users", ctx.uid), { attempts: arrayUnion(attempt) }, { merge: true }).catch(failed);
   if (score >= PASS_SCORE) ctx.onPassed(ctx.chapter.id).catch(failed);
 }
 

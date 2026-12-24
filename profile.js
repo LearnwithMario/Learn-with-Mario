@@ -1,3 +1,4 @@
+import { GUEST_ID } from "./guest.js";
 import { db } from "./firebase.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -9,6 +10,7 @@ export async function getProfile(uid) {
 }
 
 export function saveProfile(uid, data) {
+  if (uid === GUEST_ID) return Promise.resolve();
   return setDoc(profileRef(uid), { ...data, updatedAt: serverTimestamp() }, { merge: true });
 }
 

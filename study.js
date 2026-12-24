@@ -1,3 +1,4 @@
+import { GUEST_ID } from "./guest.js";
 import { db } from "./firebase.js";
 import { doc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { quizzes } from "./quizzes.js";
@@ -127,6 +128,7 @@ function runSession(uid, root, picked, notice) {
     root.append(marioImage(score >= picked.length / 2 ? "happy" : "thinking", "Mario"), el("h1", "", `${score}/${picked.length}`));
     const status = el("p", "status error");
     root.append(status, button("العودة إلى اختبر نفسك", "primary", () => renderPractice(uid)));
+    if (uid === GUEST_ID) return;
     setDoc(doc(db, "users", uid), { practice: arrayUnion({ score, total: picked.length, results, at: Date.now() }) }, { merge: true })
       .catch(error => { status.textContent = `تعذّر حفظ هذه الجلسة (${error.code || "خطأ غير معروف"}).`; });
   };

@@ -3,6 +3,7 @@ import { getProfile, saveProfile, resizeImage } from "./profile.js";
 import { speak, stopSpeech, setSpeechSettings, listArabicVoices } from "./speech.js";
 import { renderProgress, renderPractice } from "./study.js";
 import { renderChapter } from "./quiz.js";
+import { GUEST_ID, guestData } from "./guest.js";
 import { units } from "./curriculum.js";
 
 const $ = (id) => document.getElementById(id);
@@ -147,6 +148,8 @@ function renderProfileForm(isSetup) {
   $("account-email-row").hidden = isSetup;
   $("logout-account").hidden = isSetup;
   $("settings").hidden = isSetup;
+  $("profile-form").hidden = user.uid === GUEST_ID;
+  $("profile-intro").hidden = user.uid === GUEST_ID;
   fillSettings();
 }
 
@@ -170,16 +173,28 @@ async function enterApp(currentUser) {
   }
 }
 
+function leaveApp() {
+  user = null;
+  profile = null;
+  guestData.attempts = [];
+  $("auth-form").reset();
+  notify($("auth-status"), "");
+  applySettings({});
+  show("view-welcome");
+}
+
+function enterAsGuest() {
+  user = { uid: GUEST_ID, email: "" };
+  profile = { fullName: "زائر", nickname: "زائر" };
+  renderHome();
+  show("view-home");
+}
+
 watchAuth(async (currentUser) => {
   if (currentUser) {
     await enterApp(currentUser);
   } else {
-    user = null;
-    profile = null;
-    $("auth-form").reset();
-    notify($("auth-status"), "");
-    applySettings({});
-    show("view-welcome");
+    leaveApp();
   }
 });
 
@@ -235,6 +250,7 @@ $("auth-form").addEventListener("submit", (event) => {
   const password = $("password").value;
   runAuth(() => (authMode === "login" ? loginEmail(email, password) : registerEmail(email, password)));
 });
+$("guest-button").addEventListener("click", enterAsGuest);
 $("google-button").addEventListener("click", () => runAuth(loginGoogle));
 
 async function chooseImage(event) {
@@ -300,7 +316,7 @@ document.querySelectorAll("[data-go]").forEach(link => {
   });
 });
 document.querySelectorAll("[data-logout]").forEach(button => {
-  button.addEventListener("click", () => logout());
+  button.addEventListener("click", () => (user.uid === GUEST_ID ? leaveApp() : logout()));
 });
 
 const defaultSettings = { arVoice: "", help: false, size: 100, line: 16, rate: 0.95, contrast: false, font: false };
